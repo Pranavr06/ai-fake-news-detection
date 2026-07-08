@@ -159,10 +159,7 @@ The project compares multiple machine learning algorithms and identifies the mos
 
 **Pranav R**
 
-Information Science Engineering Student  
-NMAM Institute of Technology
-
-GitHub: https://github.com/YOUR_USERNAME
+GitHub: [https://github.com/Pranavr06](https://github.com/Pranavr06/)
 
 Portfolio: https://pranavr.netlify.app
 
