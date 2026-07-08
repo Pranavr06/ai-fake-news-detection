@@ -1,170 +1,113 @@
-# AI-Powered Fake News Detection Using Text Classification
+# AI Fake News Detection (v1.0.0)
 
-An end-to-end Natural Language Processing (NLP) and Machine Learning project that detects whether a news article is **Real** or **Fake** using text classification techniques.
+A robust, machine-learning-powered Fake News Detection engine built in Python. This repository represents the fully finalized Machine Learning pipeline and Terminal Deployment module.
 
-> This project is being developed as part of an AI & Machine Learning Internship and follows a complete machine learning pipeline from data preprocessing to model evaluation.
-
----
-
-## Project Overview
-
-Fake news spreads rapidly through digital platforms, making automated detection an important application of Artificial Intelligence and Natural Language Processing.
-
-This project builds a machine learning pipeline that classifies news articles into **Real** or **Fake** categories using various text processing and classification techniques.
+This project was developed as an internship capstone and is structured for transition into a full-stack Next.js and FastAPI application in Version 2.
 
 ---
 
-## Objectives
+## 🏗️ Architecture
 
-- Collect and preprocess news datasets
-- Perform Exploratory Data Analysis (EDA)
-- Clean and tokenize text data
-- Extract numerical features using NLP techniques
-- Train multiple Machine Learning models
-- Compare model performance
-- Evaluate using standard classification metrics
-- Generate visualizations and documentation
+The project cleanly separates the **Machine Learning Pipeline** from the **Live Inference Layer**:
 
----
+```mermaid
+graph TD
+    subgraph Data Pipeline
+    A[Fake.csv / True.csv] --> B[Data Loader]
+    B --> C[Text Cleaning & NLTK Preprocessing]
+    C --> D[Feature Engineering: TF-IDF & BoW]
+    end
 
-## Machine Learning Pipeline
+    subgraph Model Training
+    D --> E[GridSearchCV Hyperparameter Tuning]
+    E --> F[Random Forest]
+    E --> G[Logistic Regression]
+    E --> H[KNN]
+    E --> I[MLP Neural Net]
+    end
 
-```
-Dataset
-    ↓
-Data Cleaning
-    ↓
-Text Preprocessing
-    ↓
-Feature Engineering
-    ↓
-Train/Test Split
-    ↓
-Model Training
-    ↓
-Performance Evaluation
-    ↓
-Model Comparison
+    subgraph Live Deployment
+    G -- "Selected as Best Model" --> J[Inference Engine]
+    K[NewsAPI] --> L[Live Orchestrator]
+    L --> J
+    J -- "Extracts Coefficients" --> M[Explainable AI]
+    end
 ```
 
 ---
 
-## Features
+## 📊 Model Evaluation Results
 
-- Text Cleaning
-- Stopword Removal
-- Tokenization
-- Stemming / Lemmatization
-- Bag of Words
-- TF-IDF Vectorization
-- Multiple Machine Learning Models
-- Performance Comparison
-- Confusion Matrix
-- ROC Curve
-- Data Visualization
+All models were evaluated across both Bag of Words (BoW) and TF-IDF representations. 
+
+### Performance & Latency Trade-offs
+While Random Forest achieved a slightly higher F1-score (~99.6%), **Logistic Regression (TF-IDF)** was selected as the final deployment model because it executes predictions in **0.007 seconds** (nearly 40x faster than Random Forest) with an F1-score of 99.09%.
+
+![Model Performance](ml/outputs/figures/performance_comparison.png)
+
+![Accuracy vs Latency](ml/outputs/figures/accuracy_vs_time.png)
 
 ---
 
-## Algorithms
+## 🚀 Getting Started
 
-- Logistic Regression
-- K-Nearest Neighbors (KNN)
-- Random Forest
-- Multi-Layer Perceptron (Neural Network)
+### 1. Installation
+This project requires Python 3.12+ (to avoid C-extension compilation issues on Windows).
 
----
+```bash
+# Create virtual environment
+python -m venv venv
+venv\Scripts\activate
 
-## Technologies Used
-
-- Python
-- Pandas
-- NumPy
-- Scikit-learn
-- NLTK
-- Matplotlib
-- Seaborn
-- WordCloud
-- Joblib
-- VS Code
-
----
-
-## Project Structure
-
-```
-ai-fake-news-detection/
-
-├── dataset/
-├── notebooks/
-├── src/
-├── models/
-├── outputs/
-│   ├── graphs/
-│   ├── reports/
-│   └── confusion_matrices/
-├── docs/
-├── images/
-├── requirements.txt
-├── README.md
-├── LICENSE
-└── .gitignore
+# Install dependencies
+pip install -r ml/requirements.txt
 ```
 
----
+### 2. Running the Training Pipeline
+To retrain the models from scratch (Warning: Depending on hardware, this may take 15+ minutes):
 
-## Evaluation Metrics
+```bash
+python ml/src/run_phase5.py
+```
 
-The models will be evaluated using:
+### 3. Running Live Inference
+To test the deployment orchestrator, you must provide a valid NewsAPI key. The script will fetch top US headlines and score them in real-time.
 
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-- ROC-AUC Score
-- Confusion Matrix
+```bash
+# Set your API Key
+$env:NEWS_API_KEY="your_api_key_here"
 
----
+# Run the live inference module
+python ml/src/deployment/live_inference.py
+```
 
-## Dataset
+#### Output Example:
+```
+Headline:
+NASA discovers new habitable exoplanet in the Andromeda galaxy
 
-The project uses the **Fake and Real News Dataset** from Kaggle.
+Prediction:
+FAKE NEWS ❌
 
-Dataset includes:
+Confidence:
+63.35%
 
-- News Title
-- News Text
-- Subject
-- Date
-- Label (Real/Fake)
+Model:
+logistic_regression (tfidf)
 
----
+Source:
+Science Daily
 
-## Expected Outcome
+Processing Time:
+1.2909 seconds
 
-The project compares multiple machine learning algorithms and identifies the most effective model for fake news detection using text classification.
+Top Keywords:
+'new' (influence: 1.13)
+```
 
----
-
-## Future Improvements
-
-- Transformer-based models (BERT)
-- Explainable AI (SHAP/LIME)
-- Flask/FastAPI Web Application
-- Real-time Fake News Detection API
-- News URL Prediction
-
----
-
-## Author
-
-**Pranav R**
-
-GitHub: [https://github.com/Pranavr06](https://github.com/Pranavr06/)
-
-Portfolio: https://pranavr.netlify.app
+*(Note: Scientific articles may be flagged as FAKE because the training dataset is heavily composed of political news. The Explainability Layer correctly identifies that anomalous words like 'new' drove the prediction).*
 
 ---
 
-## License
-
-This project is licensed under the MIT License.
+## 🔜 Next Milestone (v2.0)
+The next phase of this project will wrap this ML pipeline in a **FastAPI backend** and a **Next.js frontend**, introducing advanced modalities such as PDF parsing, Image OCR, and URL scraping.

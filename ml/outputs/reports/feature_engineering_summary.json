@@ -1,0 +1,28 @@
+{
+    "dataset": {
+        "initial_cleaned_records": 44889,
+        "deduplicated_records": 38828
+    },
+    "bow": {
+        "extractor": "bow",
+        "vocabulary_size": 5000,
+        "dimensions": [
+            38828,
+            5000
+        ],
+        "sparsity": 0.971042,
+        "memory_usage_mb": 64.48,
+        "transform_time_seconds": 32.37
+    },
+    "tfidf": {
+        "extractor": "tfidf",
+        "vocabulary_size": 5000,
+        "dimensions": [
+            38828,
+            5000
+        ],
+        "sparsity": 0.971042,
+        "memory_usage_mb": 64.48,
+        "transform_time_seconds": 49.22
+    }
+}

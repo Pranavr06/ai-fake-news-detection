@@ -1,0 +1,15 @@
+{
+    "total_articles": 44898,
+    "total_fake_articles": 23481,
+    "total_real_articles": 21417,
+    "missing_values_before": 0,
+    "duplicate_rows_before": 5793,
+    "avg_article_length_before": 417.7357566038576,
+    "preprocessing_execution_time_seconds": 70.64,
+    "total_articles_after_cleaning": 44889,
+    "records_skipped_or_dropped": 9,
+    "missing_values_after": 0,
+    "duplicate_rows_after": 6061,
+    "avg_article_length_after": 248.70701062621131,
+    "vocabulary_size_after": 110028
+}
