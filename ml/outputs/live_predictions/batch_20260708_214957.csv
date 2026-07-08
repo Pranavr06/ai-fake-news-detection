@@ -1,2 +1,0 @@
-timestamp,headline,source,prediction,confidence,model_used,processing_time_sec,top_keywords
-2026-07-08T21:49:57.062486,NASA discovers new habitable exoplanet in the Andromeda galaxy,Science Daily,FAKE NEWS,0.6334554714220288,logistic_regression (tfidf),1.2909386157989502,'new' (influence: 1.13)
