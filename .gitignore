@@ -218,6 +218,9 @@ __marimo__/
 .streamlit/secrets.toml
 
 ml/data/
-ml/outputs/
+ml/outputs/*
+!ml/outputs/figures/
+!ml/outputs/experiments/
+ml/models/
 venv/
 .env
