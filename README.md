@@ -1,8 +1,8 @@
-# AI Fake News Detection (v1.0.0)
+# AI Fake News Detection
 
 A robust, machine-learning-powered Fake News Detection engine built in Python. This repository represents the fully finalized Machine Learning pipeline and Terminal Deployment module.
 
-This project was developed as an internship capstone and is structured for transition into a full-stack Next.js and FastAPI application in Version 2.
+This project was developed as an internship capstone for the Indian Institute of Computing and Technology (IICT).
 
 ---
 
@@ -107,7 +107,4 @@ Top Keywords:
 
 *(Note: Scientific articles may be flagged as FAKE because the training dataset is heavily composed of political news. The Explainability Layer correctly identifies that anomalous words like 'new' drove the prediction).*
 
----
 
-## 🔜 Next Milestone (v2.0)
-The next phase of this project will wrap this ML pipeline in a **FastAPI backend** and a **Next.js frontend**, introducing advanced modalities such as PDF parsing, Image OCR, and URL scraping.
